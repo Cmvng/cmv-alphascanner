@@ -51,7 +51,16 @@ Template: `video/templates/hype/cmvngpicks-promo-2026-12-04/` (README, sources, 
   - Draw shared text layers hidden at the start of every frame from the first draft.
   - Run `determinism.mjs` on the first stills, not after the design is done; plan one pass per shape when it fails.
   - Anything that counts gets its value from the frame time, never the sub-frame time.
-- **Checks:** (below)
+  - NCS masters hot: the "Royalty" excerpt measured -6.4 LUFS, +0.3 dBTP (+1.0 after AAC) and preflight failed it.
+    One plain gain of -7.6 dB to -14 LUFS, laid back onto the rendered picture (stream copy, picture identical).
+    Measure the excerpt before the render next time.
+- **Checks:** both files decoded whole, 0 errors, 1389 frames, 46.3 s; preflight `--kind music-led --music 90001
+  --sample-ok` 0 FAIL on both (-14.1 LUFS, -6.8 dBTP; the wide file's only warning is to make the upright cut, which
+  exists); every half second of both looked at; the counter checked frame by frame; the cover cut to 3:4, 1:1, 7:8 and
+  16:9 (title and handle whole in each).
+- **Sent (4 Dec):** upright and wide with "Royalty", both with no music, the cover, the square for X, the thumbnail and
+  the post kit. All under the chat limit (7 to 11 MB), so no download page.
+- **Owner's reaction:** (waiting)
 
 ## 28 Nov: "Gambit" (1:38, upright, the owner's own recording, untouched picture and voice, the app takes over when they look down)
 Template: `video/templates/talking-head/camera-gambit-2026-11-28/` (README, sources, post kit, tools).
