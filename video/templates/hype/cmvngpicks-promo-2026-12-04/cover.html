@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>cmvngpicks.com motion film (4 Dec): cover (#v, 1080x1920; its middle square is the picture for X) and wide thumbnail (#t, 1280x720, YouTube)</title>
+<style>
+@font-face{font-family:BC;font-weight:800;src:url(file:///home/user/cmv-alphascanner/video/assets/fonts/barlow-condensed-800.woff2)}
+@font-face{font-family:Sora;font-weight:800;src:url(file:///home/user/cmv-alphascanner/video/assets/fonts/sora-800.woff2)}
+@font-face{font-family:Man;font-weight:800;src:url(file:///home/user/cmv-alphascanner/video/assets/fonts/manrope-latin-800-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///home/user/cmv-alphascanner/video/assets/fonts/jetbrains-mono-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#F4F7FB;overflow:hidden}
+#s{position:relative;overflow:hidden;background:#F4F7FB}
+.a{position:absolute}
+.t{font:800 120px/0.9 BC;color:#0F1B2D;letter-spacing:-2px;white-space:nowrap;text-transform:uppercase}
+.t b{color:#1F5FDB}
+.pill{font:800 34px Man;color:#fff;background:#1F5FDB;border-radius:999px;padding:12px 30px;white-space:nowrap;box-shadow:0 12px 30px rgba(31,95,219,.3)}
+.wm{display:flex;align-items:center;gap:16px;font:800 52px Sora;color:#0F1B2D}
+.url{font:800 44px Sora;color:#0F1B2D;white-space:nowrap}
+.fine{font:700 22px Mono;color:#7A8AA3;letter-spacing:1.5px;white-space:nowrap}
+canvas{position:absolute;left:0;top:0}
+</style></head>
+<body><div id="s">
+  <canvas id="dots"></canvas>
+  <div id="logo" class="a wm"><svg viewBox="0 0 64 64" width="84" height="84"><rect width="64" height="64" rx="14" fill="#1F5FDB"/><g transform="translate(6 0) skewX(-11)" fill="#fff"><rect x="14" y="34" width="9" height="18" rx="3"/><rect x="27" y="23" width="9" height="29" rx="3"/><rect x="40" y="12" width="9" height="40" rx="3"/></g></svg>cmvng</div>
+  <div id="hnd" class="a pill">@i_am_vickyd</div>
+  <div id="ttl" class="a t">350 games in.<br><b>One code out.</b></div>
+  <img id="tk" class="a" src="img/tk.png" width="840" height="567" style="transform-origin:50% 50%;filter:drop-shadow(0 26px 40px rgba(23,77,184,.32))">
+  <div id="url" class="a url">cmvngpicks.com</div>
+  <div id="fine" class="a fine">18+ · PREDICTIONS, NOT GUARANTEES</div>
+</div>
+<script>
+const m = location.hash.includes('t') ? 't' : 'v', W = m === 'v' ? 1080 : 1280, H = m === 'v' ? 1920 : 720
+const s = document.getElementById('s'); s.style.width = W + 'px'; s.style.height = H + 'px'
+const $ = id => document.getElementById(id), at = (id, x, y, extra = '') => { const e = $(id); e.style.left = x + 'px'; e.style.top = y + 'px'; if (extra) e.style.transform = extra; return e }
+const cv = $('dots'), c = cv.getContext('2d'); cv.width = W; cv.height = H
+const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) }
+// the 305 games bursting out of the code, as on the drop
+const C = m === 'v' ? { x: 540, y: 1105 } : { x: 960, y: 380 }
+for (let i = 0; i < 305; i++) { const a = rnd(i) * Math.PI * 2, d = (m === 'v' ? 330 : 260) + rnd(i + 7) * (m === 'v' ? 560 : 420), r = 6 + rnd(i + 3) * 9
+  c.globalAlpha = .25 + .55 * (1 - d / (m === 'v' ? 900 : 700)); c.fillStyle = i % 5 ? '#1F5FDB' : '#7CC4F8'; c.beginPath(); c.arc(C.x + Math.cos(a) * d, C.y + Math.sin(a) * d * .9, r, 0, 7); c.fill() }
+window.READY = Promise.all([document.fonts.load('800 100px BC'), document.fonts.load('800 50px Sora'), document.fonts.load('800 30px Man'), document.fonts.load('700 20px Mono'), $('tk').decode()]).then(() => {
+  if (m === 'v') {
+    // everything that must survive the 16:9 cut of the upright cover sits in y 656 to 1263
+    at('logo', 0, 470); $('logo').style.left = (540 - $('logo').offsetWidth / 2) + 'px'
+    at('hnd', 0, 672); $('hnd').style.left = (540 - $('hnd').offsetWidth / 2) + 'px'
+    const t = $('ttl'); t.style.fontSize = '106px'; t.style.textAlign = 'center'; at('ttl', 540 - t.offsetWidth / 2, 748)
+    at('tk', 540 - 420, 1112 - 283.5, 'scale(.5) rotate(-4deg)')
+    at('url', 0, 1370); $('url').style.left = (540 - $('url').offsetWidth / 2) + 'px'
+    at('fine', 0, 1820); $('fine').style.left = (540 - $('fine').offsetWidth / 2) + 'px'
+  } else {
+    at('logo', 64, 56); const t = $('ttl'); t.style.fontSize = '112px'; at('ttl', 64, 205)
+    at('hnd', 64, 456); at('tk', 960 - 420, 380 - 283.5, 'scale(.58) rotate(-4deg)')
+    at('url', 64, 560); at('fine', 64, 650)
+  }
+})
+</script></body></html>

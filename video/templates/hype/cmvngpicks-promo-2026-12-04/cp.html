@@ -1,0 +1,307 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:BC;font-weight:800;src:url(file:///home/user/cmv-alphascanner/video/assets/fonts/barlow-condensed-800.woff2)}
+@font-face{font-family:BC;font-weight:700;src:url(file:///home/user/cmv-alphascanner/video/assets/fonts/barlow-condensed-700.woff2)}
+@font-face{font-family:Sora;font-weight:800;src:url(file:///home/user/cmv-alphascanner/video/assets/fonts/sora-800.woff2)}
+@font-face{font-family:Man;font-weight:800;src:url(file:///home/user/cmv-alphascanner/video/assets/fonts/manrope-latin-800-normal.woff2)}
+@font-face{font-family:Man;font-weight:600;src:url(file:///home/user/cmv-alphascanner/video/assets/fonts/manrope-latin-600-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///home/user/cmv-alphascanner/video/assets/fonts/jetbrains-mono-latin-700-normal.woff2)}
+:root{--bg:#F4F7FB;--ink:#0F1B2D;--mut:#4B5B73;--acc:#1F5FDB;--sky:#7CC4F8;--deep:#174DB8;--win:#117A4E;--win2:#34C38F;--line:#DCE6F5}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg);overflow:hidden}
+#stage{position:relative;overflow:hidden;background:var(--bg)}
+.abs{position:absolute;left:0;top:0;transform-origin:0 0}
+#pitch{position:absolute;left:0;top:0}
+canvas{position:absolute;left:0;top:0}
+.card{border-radius:30px;box-shadow:0 28px 70px rgba(15,27,45,.16),0 4px 14px rgba(15,27,45,.08);background:#fff;overflow:hidden}
+.card img,.sh img{display:block}
+#brand{display:flex;align-items:center;gap:18px}
+#brand .wm{font:800 54px Sora;color:var(--ink);letter-spacing:-1px}
+.chip{font:700 26px Mono;color:var(--acc);background:#fff;border:2px solid var(--line);border-radius:999px;padding:10px 20px;letter-spacing:1px;white-space:nowrap}
+.big{font:800 300px/0.86 BC;color:var(--ink);letter-spacing:-4px;white-space:nowrap;text-transform:uppercase}
+.wh{font:700 30px Mono;color:var(--mut);letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
+.say{font:600 46px Man;color:var(--ink);white-space:nowrap}
+.src{font:700 22px Mono;color:#7A8AA3;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap}
+.lbl{font:800 120px/0.9 BC;color:var(--ink);letter-spacing:-1px;text-transform:uppercase;white-space:nowrap}
+.lbl b{color:var(--acc);font-weight:800}
+#phone{border-radius:76px;background:#0F1B2D;padding:16px;box-shadow:0 40px 90px rgba(15,27,45,.28)}
+#scr{position:relative;overflow:hidden;border-radius:60px;background:#fff}
+#scr img{position:absolute;left:0;top:0;transform-origin:0 0}
+.tap{width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 0 6px rgba(31,95,219,.55),0 8px 24px rgba(15,27,45,.25)}
+.ring{border:7px solid var(--acc);border-radius:22px;box-shadow:0 0 0 6px rgba(31,95,219,.14),0 0 30px rgba(31,95,219,.35)}
+.ring.g{border-color:var(--win2);box-shadow:0 0 0 6px rgba(52,195,143,.16),0 0 30px rgba(52,195,143,.4)}
+.cov{width:56px;height:56px;border-radius:50%;background:#fff}
+.burst{width:56px;height:56px;border-radius:50%;border:5px solid var(--win2)}
+.hl{background:rgba(52,195,143,.12);border-radius:14px}
+#stamp{font:800 230px/1 BC;color:var(--win);border:16px solid var(--win);border-radius:36px;padding:6px 50px 0;letter-spacing:6px;background:rgba(255,255,255,.55)}
+#stamp small{display:block;font:700 34px Mono;letter-spacing:4px;text-align:center;padding-bottom:16px}
+#foot{font:700 22px Mono;color:#7A8AA3;letter-spacing:1.5px;white-space:nowrap}
+#endlogo{width:220px;height:220px}
+.endurl{font:800 120px Sora;color:var(--ink);letter-spacing:-3px;white-space:nowrap}
+.follow{display:flex;align-items:center;gap:18px;background:var(--acc);color:#fff;font:800 50px Man;border-radius:999px;padding:24px 48px;white-space:nowrap;box-shadow:0 18px 40px rgba(31,95,219,.35)}
+</style></head>
+<body><div id="stage">
+  <svg id="pitch"></svg>
+  <canvas id="dots"></canvas>
+  <div id="brand" class="abs"><svg viewBox="0 0 64 64" width="84" height="84"><rect width="64" height="64" rx="14" fill="#1F5FDB"/><g transform="translate(6 0) skewX(-11)" fill="#fff"><rect x="14" y="34" width="9" height="18" rx="3"/><rect x="27" y="23" width="9" height="29" rx="3"/><rect x="40" y="12" width="9" height="40" rx="3"/></g></svg><span class="wm">cmvng</span><span class="chip" id="date">FRI 4 DEC 2026</span><span class="chip" id="hnd">@i_am_vickyd</span></div>
+  <div id="big" class="abs big"></div>
+  <div id="wh" class="abs wh"></div>
+  <div id="src" class="abs src"></div>
+  <div id="read" class="abs card"><img src="img/read.png" width="1015" height="335"></div>
+  <div id="c78" class="abs card"><img src="img/c78.png" width="995" height="322"></div>
+  <div id="won" class="abs card"><img src="img/won.png" width="1015" height="1495"></div>
+  <div id="free" class="abs card"><img src="img/free.png" width="1015" height="132"></div>
+  <div id="lite" class="abs card"><img src="img/lite.png" width="1015" height="805"></div>
+  <div id="tg" class="abs sh"><img src="img/tg.png" width="1015" height="265" style="border-radius:34px"></div>
+  <div id="phone" class="abs"><div id="scr"></div></div>
+  <img id="tk" class="abs" src="img/tk.png" width="840" height="567" style="filter:drop-shadow(0 30px 50px rgba(23,77,184,.35))">
+  <div id="lbl" class="abs lbl"></div>
+  <div id="stamp" class="abs">WON<small>MON 30 NOV 2026</small></div>
+  <div id="say" class="abs say"></div>
+  <div id="end" class="abs" style="display:flex;flex-direction:column;align-items:center;gap:34px">
+    <svg id="endlogo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1F5FDB"/><g transform="translate(6 0) skewX(-11)" fill="#fff"><rect x="14" y="34" width="9" height="18" rx="3"/><rect x="27" y="23" width="9" height="29" rx="3"/><rect x="40" y="12" width="9" height="40" rx="3"/></g></svg>
+    <div class="endurl">cmvngpicks.com</div>
+    <div class="follow"><svg viewBox="0 0 24 24" width="44" height="44" fill="#fff"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg>Follow @i_am_vickyd on X</div>
+    <div class="wh" style="color:#4B5B73">18+ · Predictions, not guarantees</div>
+  </div>
+  <div id="foot" class="abs">18+ · PREDICTIONS, NOT GUARANTEES</div>
+</div>
+<script src="file:///home/user/cmv-alphascanner/video/lib/motion.js"></script>
+<script>
+const $ = id => document.getElementById(id), FPS = 30, { E, cl, lerp } = M
+const V = location.hash.includes('v') || innerHeight > innerWidth, W = V ? 1080 : 1920, H = V ? 1920 : 1080
+for (const el of [document.documentElement, document.body, $('stage')]) { el.style.width = W + 'px'; el.style.height = H + 'px' }
+const BEAT = .375, DROP = 6, T_END = 46.3
+let SIG = []
+const css = (el, k, v) => { if (el.style[k] !== v) el.style[k] = v; SIG.push(v) }
+const seg = (t, a, d) => cl((t - a) / d)
+const r1 = x => Math.round(x * 10) / 10, r3 = x => Math.round(x * 1000) / 1000, r5 = x => x.toFixed(5)
+const expoOut = u => u >= 1 ? 1 : 1 - Math.pow(2, -10 * u)
+const back = u => { const c = 1.9; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2) }
+const spring = u => u >= 1 ? 1 : 1 - Math.exp(-7 * u) * Math.cos(11 * u)
+// put an element so that its own point (ix, iy) is at screen (sx, sy), at scale s; remember it for rings on it
+const place = (el, ix, iy, sx, sy, s, rot = 0) => { el._p = { ix, iy, sx, sy, s, rot }; css(el, 'transform', `translate(${r1(sx)}px,${r1(sy)}px) rotate(${r3(rot)}deg) scale(${r5(s)}) translate(${-ix}px,${-iy}px)`) }
+const show = (el, o) => css(el, 'opacity', r3(cl(o)) + '')
+// a screen box [x0,y0,x1,y1] for a box in an element's own pixels (no rotation used where rings sit)
+const onEl = (el, b, pad = 0) => { const p = el._p; return [p.sx + (b[0] - p.ix) * p.s - pad, p.sy + (b[1] - p.iy) * p.s - pad, p.sx + (b[2] - p.ix) * p.s + pad, p.sy + (b[3] - p.iy) * p.s + pad] }
+// enter / leave envelopes: up from below and in, out upward
+const env = (t, a, b, din = .35, dout = .25) => { const i = E.enter ? E.enter(seg(t, a, din)) : expoOut(seg(t, a, din)), o = seg(t, b - dout, dout); return { i, o, on: t >= a - .001 && t < b, v: t >= a - .001 && t < b ? i * (1 - o) : 0 } }
+
+// ------------------------------------------------ ambient: a faint pitch drawn in the app's light blue lines
+const PS = $('pitch'); PS.setAttribute('width', W); PS.setAttribute('height', H)
+PS.innerHTML = `<g id="pg" fill="none" stroke="#DCE6F5" stroke-width="4"><rect x="${W * .06}" y="${H * .04}" width="${W * .88}" height="${H * .92}" rx="24"/><line x1="${W * .06}" y1="${H / 2}" x2="${W * .94}" y2="${H / 2}"/><circle cx="${W / 2}" cy="${H / 2}" r="${V ? 190 : 150}"/><circle cx="${W / 2}" cy="${H / 2}" r="8" fill="#DCE6F5"/></g>`
+
+// ------------------------------------------------ the 350 games: one dot each (the Analysis page: 350 fixtures, 305 ready to price, 77 countries)
+const cv = $('dots'), cx2 = cv.getContext('2d'); cv.width = W; cv.height = H
+const N = 350, READY = 305
+const G = V ? { cols: 22, x0: 120, y0: 820, dx: 40, dy: 40 } : { cols: 25, x0: 900, y0: 230, dx: 36, dy: 42 }
+const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) }
+const DOT = []
+for (let i = 0; i < N; i++) { const c = i % G.cols, r = Math.floor(i / G.cols); DOT.push({ x: G.x0 + c * G.dx + (r % 2) * G.dx / 2, y: G.y0 + r * G.dy, born: -.6 + 2.9 * Math.pow(rnd(i) * .7 + i / N * .3, .85), out: i % 7 === 3 && i < 315, a: rnd(i + 9) * Math.PI * 2, v: 500 + rnd(i + 3) * 900 }) }
+// exactly 45 not ready: the 45 marked first
+let nOut = 0; for (const d of DOT) { if (d.out) { if (nOut < N - READY) nOut++; else d.out = false } }
+const FUN = V ? { x: 540, y: 1180 } : { x: 1340, y: 560 }        // where the 305 gather into one code
+function dots(t) {
+  cx2.clearRect(0, 0, W, H); if (t > 7.4) { SIG.push('d-'); return }
+  let shown = 0
+  for (let i = 0; i < N; i++) {
+    const d = DOT[i]; if (t < d.born) continue; shown++
+    let x = d.x, y = d.y, r = 11 * spring(seg(t, d.born, .32)), col = '#1F5FDB', al = 1
+    if (d.out && t >= 3.0) { const u = E.standard(seg(t, 3.0, .375)); col = u > .5 ? '#C3CFE0' : '#1F5FDB'; r *= 1 - .25 * u }
+    if (t >= 4.5 && t < DROP) {                              // the funnel: every dot travels to one point
+      const u = Math.pow(seg(t, 4.5 + rnd(i) * .5, 1.0 - rnd(i) * .2), 2.2)
+      x = lerp(d.x, FUN.x, u); y = lerp(d.y, FUN.y, u); r *= 1 - .7 * u; if (d.out) al = 1 - seg(t, 4.5, .4)
+    }
+    if (t >= DROP) {                                          // the drop: the ready games burst out from the code and fall away
+      if (d.out) continue
+      const u = t - DROP, ex = expoOut(seg(u, 0, .9))
+      x = FUN.x + Math.cos(d.a) * d.v * ex; y = FUN.y + Math.sin(d.a) * d.v * ex + 900 * u * u; r = 10 * (1 - seg(u, .6, .8)); al = 1 - seg(u, .7, .7); col = i % 5 ? '#1F5FDB' : '#7CC4F8'
+    }
+    if (r <= .2 || al <= 0) continue
+    cx2.globalAlpha = al; cx2.fillStyle = col; cx2.beginPath(); cx2.arc(x, y, r, 0, Math.PI * 2); cx2.fill()
+  }
+  cx2.globalAlpha = 1
+  if (t > 5.75 && t < DROP + .05) { const u = seg(t, 5.75, .25); cx2.fillStyle = '#1F5FDB'; cx2.beginPath(); cx2.arc(FUN.x, FUN.y, 26 + 30 * u, 0, Math.PI * 2); cx2.fill() }
+  SIG.push('d' + Math.round(t * FPS))
+  return shown
+}
+
+// ------------------------------------------------ text helpers
+function text(el, s, t, a, b, sx, sy, anchor = 'c', size, color) {
+  const e = env(t, a, b, .3, .22); if (!e.on) return e
+  if (el._s !== s) { el.innerHTML = s; el._s = s }
+  if (size) css(el, 'fontSize', size + 'px'); if (color) css(el, 'color', color)
+  const w = el.offsetWidth, ix = anchor === 'c' ? w / 2 : anchor === 'r' ? w : 0
+  place(el, ix, 0, sx, sy + 40 * (1 - e.i) - 30 * e.o, 1)
+  show(el, e.v); return e
+}
+// a shout: giant type that lands with a spring (scale from 1.25), whisper type that slides
+function shout(el, s, t, a, b, sx, sy, size, color = '#0F1B2D', anchor = 'c') {
+  if (t < a - .001 || t >= b) return
+  if (el._s !== s) { el.innerHTML = s; el._s = s }
+  css(el, 'fontSize', size + 'px'); css(el, 'color', color)
+  const w = el.offsetWidth, h = el.offsetHeight, k = spring(seg(t, a, .45)), o = seg(t, b - .2, .2)
+  place(el, anchor === 'c' ? w / 2 : 0, h / 2, sx, sy - 40 * o, (1.25 - .25 * k) * (1 - .06 * o))
+  show(el, cl(seg(t, a, .08)) * (1 - o))
+}
+function ring(id, box, t, a, b, green) {
+  let el = RINGS[id]; if (!el) { el = document.createElement('div'); el.className = 'abs ring' + (green ? ' g' : ''); $('stage').insertBefore(el, $('lbl')); RINGS[id] = el }
+  if (t < a || t >= b || !box) { show(el, 0); return }
+  const u = expoOut(seg(t, a, .4)), o = seg(t, b - .18, .18), w = box[2] - box[0], h = box[3] - box[1]
+  css(el, 'width', r1(w) + 'px'); css(el, 'height', r1(h) + 'px')
+  css(el, 'transform', `translate(${r1(box[0])}px,${r1(box[1])}px) scale(${r5(1.12 - .12 * u)})`); css(el, 'transformOrigin', '50% 50%')
+  show(el, u * (1 - o))
+}
+const RINGS = {}
+
+// ------------------------------------------------ the phone: real pages of cmvngpicks.com, changing with a tap
+const SC = { w: 1075, h: 2330 }, PH = V ? { s: .6614, x: 540 - 1075 * .6614 / 2, y: 262 } : { s: .4205, x: 250, y: 50 }
+$('scr').style.width = SC.w + 'px'; $('scr').style.height = SC.h + 'px'
+const PG = {}
+const addPage = (k, src, h) => { const im = document.createElement('img'); im.src = 'img/' + src; im.width = 1075; im.height = h; $('scr').appendChild(im); PG[k] = im }
+addPage('codes', 'codes.png', 2330); addPage('board', 'board_full.png', 3278); addPage('bank', 'bank.png', 2330)
+for (let i = 0; i <= 25; i++) addPage('b' + i, `bld_${String(i).padStart(2, '0')}.png`, 2330)
+const TAPS = [[10.2, 255, 2212], [11.85, 912, 2212], [14.85, 670, 2212]]
+const tapEl = document.createElement('div'); tapEl.className = 'abs tap'; $('stage').insertBefore(tapEl, $('lbl'))
+function phone(t) {
+  const a = 8.55, b = 17.9
+  if (t < a || t >= b + .4) { show($('phone'), 0); show(tapEl, 0); return false }
+  const kin = E.standard(seg(t, a, .45)), kout = E.standard ? (t > b ? (t - b) / .4 : 0) : 0
+  const yOff = (1 - kin) * (H - PH.y + 40) + Math.pow(cl(kout), 2) * (H)
+  place($('phone'), 0, 0, PH.x - 16 * PH.s, PH.y - 16 * PH.s + yOff, PH.s); show($('phone'), 1)
+  // which page
+  let k = 'codes', scroll = 0
+  if (t >= 10.5) { k = 'board'; scroll = 948 * E.standard(seg(t, 10.75, 1.0)) }
+  if (t >= 12.0) scroll = 0
+  if (t >= 12.0) { const n = Math.min(25, Math.max(0, Math.floor((t - 12.25) / .09) + 1)); k = 'b' + (t < 12.25 ? 0 : n) }
+  if (t >= 15.0) k = 'bank'
+  for (const p in PG) { const on = p === k; css(PG[p], 'opacity', on ? '1' : '0'); if (on) css(PG[p], 'transform', `translateY(${-r1(scroll)}px)`) }
+  // the tap: a white dot pressing on the button, 0.3 s before the page changes
+  const tp = TAPS.find(x => t >= x[0] && t < x[0] + .45)
+  if (tp) { const u = seg(t, tp[0], .45), sx = PH.x + tp[1] * PH.s, sy = PH.y + tp[2] * PH.s + yOff, sc = (u < .35 ? lerp(1.3, .85, E.standard(u / .35)) : .85 + .15 * seg(u, .35, .65)) * (V ? 1 : .7)
+    place(tapEl, 45, 45, sx, sy, sc); show(tapEl, u < .8 ? 1 : 1 - seg(u, .8, .2)) } else show(tapEl, 0)
+  return { yOff }
+}
+
+// ------------------------------------------------ layout per shape
+const L = V ? {
+  brand: [60, 70], big: [540, 470], bigS: 330, wh: [540, 660], src: [540, 1800], foot: [540, 1872],
+  read: { x: 540, y: 520, s: .92 }, tk: { x: 540, y: 1180, s: 1.12 }, one: [540, 560], oneS: 205, say: [540, 1610],
+  lbl: [540, 160], lblS: 110, c78: { x: 540, y: 1070, s: .92 }, n78: [540, 520], n78S: 460,
+  won: { x: 540, y: 1000, s: .86 }, rcpt: [540, 150], stamp: { x: 640, y: 1430 }, free: { x: 540, y: 1150, s: .95 }, freeT: [540, 470],
+  lite: { x: 540, y: 1080, s: .92 }, liteT: [540, 330], tg: { x: 540, y: 1130, s: .95 }, tgT: [540, 520], end: [540, 960]
+} : {
+  brand: [70, 56], big: [520, 330], bigS: 300, wh: [520, 520], src: [70, 1000], foot: [1850, 1040],
+  read: { x: 520, y: 760, s: .74 }, tk: { x: 1340, y: 560, s: .95 }, one: [470, 540], oneS: 220, say: [1340, 940],
+  lbl: [1290, 330], lblS: 150, c78: { x: 1340, y: 640, s: .82 }, n78: [560, 520], n78S: 400,
+  won: { x: 1360, y: 560, s: .62 }, rcpt: [560, 470], stamp: { x: 1500, y: 800 }, free: { x: 1410, y: 600, s: .78 }, freeT: [500, 540],
+  lite: { x: 1430, y: 560, s: .76 }, liteT: [500, 540], tg: { x: 1420, y: 600, s: .78 }, tgT: [500, 540], end: [960, 540]
+}
+const CENTER = el => [el.offsetWidth / 2, el.offsetHeight / 2]
+function card(el, t, a, b, lay, din = .4, dout = .3) {
+  const e = env(t, a, b, din, dout); if (!e.on) { show(el, 0); return null }
+  const [ix, iy] = CENTER(el); place(el, ix, iy, lay.x, lay.y + 120 * (1 - e.i) - 80 * e.o, lay.s * (.94 + .06 * e.i)); show(el, e.v); return e
+}
+
+// ------------------------------------------------ the film
+function draw(t) {
+  SIG = [String(Math.round(t * FPS))]
+  for (const id of ['big', 'wh', 'say', 'src', 'lbl']) show($(id), 0)     // shared text layers: each scene shows its own
+  // brand cold open, date and handle chips: the whole film, out on the end card
+  { const e = env(t, 0, 8.6, .45, .3); place($('brand'), 0, 0, L.brand[0] - 30 * (1 - e.i), L.brand[1], V ? 1 : .9); show($('brand'), e.v)
+    show($('hnd'), seg(t, .5, .3)) }
+  { const e = env(t, .3, 42.0, .4, .3), f = $('foot'); place(f, V ? f.offsetWidth / 2 : f.offsetWidth, 0, L.foot[0], L.foot[1] - (V ? 0 : 22), 1); show(f, e.v * .9) }
+  // the pitch breathes a little
+  css($('pg'), 'transform', `translate(0px,${r1(Math.sin(t * .4) * 6)}px)`); css($('pg'), 'opacity', t < 42 ? '1' : r3(1 - seg(t, 42, .4)) + '')
+
+  // 1. 350 games in (0 to 6): the count, then 305 ready, then the 10-step read; everything funnels into one point
+  const shown = dots(t)
+  const cnt = t < 3.0 ? shown : Math.round(lerp(350, 305, E.standard(seg(t, 3.0, .375))))
+  if (t < 4.5) shout($('big'), String(cnt || 0), t, -.12, 4.45, L.big[0], L.big[1], L.bigS, t >= 3 ? '#1F5FDB' : '#0F1B2D')
+  else shout($('big'), 'ONE CODE.', t, DROP, 8.5, L.one[0], L.one[1], L.oneS)
+  if (t < 4.5) text($('wh'), t < 3.0 ? 'upcoming games read · 77 countries' : 'ready to price', t, t < 3.0 ? -.4 : 3.0, t < 3.0 ? 3.0 : 4.45, L.wh[0], L.wh[1], V ? 'c' : 'c', 30)
+  else if (t >= 4.5 && t < DROP) text($('wh'), 'the complete read · 10 steps', t, 4.5, 5.85, V ? 540 : 520, V ? 250 : 520, 'c', 30)
+  { const e = card($('read'), t, 4.5, 5.85, L.read, .3, .2)
+    for (let k = 0; k < 10; k++) ring('st' + k, e ? onEl($('read'), [48 + k * 93.2, 180, 118 + k * 93.2, 248], 4) : null, t, 4.62 + k * .11, 5.85) }
+  text($('src'), 'source · cmvngpicks.com/catalogue · fri 4 dec 2026', t, 1.0, 5.8, L.src[0], L.src[1] - 26, V ? 'c' : 'l', 22)
+
+  // 2. one code out (the drop at 6): the real matchday ticket bursts from the point, then flies into the app
+  { const tk = $('tk')
+    if (t < DROP || t >= 9.2) show(tk, 0)
+    else {
+      const k = spring(seg(t, DROP, .6)), rot = lerp(-8, -2.5, E.standard(seg(t, DROP, .8)))
+      let x = L.tk.x, y = L.tk.y + Math.sin((t - DROP) * 1.6) * 8, s = L.tk.s * lerp(.12, 1, k)
+      // 8.55 to 9.0: into the codes page's first ticket, in the phone (the same ticket)
+      const u = E.standard(seg(t, 8.55, .45)), dst = { x: PH.x + (44 + 420) * PH.s, y: PH.y + (1409 + 283.5) * PH.s }
+      x = lerp(x, dst.x, u); y = lerp(y, dst.y, u); s = lerp(s, PH.s, u)
+      place(tk, 420, 283.5, x, y, s, lerp(rot, 0, u)); show(tk, t < 9.0 ? 1 : 1 - seg(t, 9.0, .15))
+    } }
+  text($('say'), t < 7.5 ? 'Every code, every day.' : '2 odds to the Grand. One tap.', t, t < 7.5 ? 6.6 : 7.5, t < 7.5 ? 7.45 : 8.5, L.say[0], L.say[1], 'c', V ? 52 : 46)
+
+  // 3. the app acted out (9 to 18): today's codes, the Best 10, ask in words, the Bank
+  const ph = phone(t)
+  const LB = [[9.0, 10.5, "TODAY'S<br><b>CODES</b>"], [10.5, 12.0, 'BEST 10<br><b>SUREST FIRST</b>'], [12.0, 15.0, 'ASK IN<br><b>WORDS</b>'], [15.0, 18.0, 'WHO WINS<br><b>EVERY LEAGUE</b>']]
+  const lb = LB.find(x => t >= x[0] && t < x[1])
+  if (lb) { const el = $('lbl'); if (el._s !== lb[2]) { el.innerHTML = V ? lb[2].replace('<br>', ' ') : lb[2]; el._s = lb[2] }
+    css(el, 'fontSize', (V ? (lb[2].length > 34 ? 84 : 110) : L.lblS) + 'px'); const w = el.offsetWidth, h = el.offsetHeight
+    const k = expoOut(seg(t, lb[0], .35)), o = seg(t, lb[1] - .15, .15)
+    place(el, V ? w / 2 : 0, h / 2, V ? L.lbl[0] : 900, (V ? L.lbl[1] : 540) + 50 * (1 - k), 1); show(el, k * (1 - o) * (lb[1] === 18 ? 1 - seg(t, 17.85, .15) : 1)) }
+  if (ph) { ring('tick', onEl($('phone'), [44 + 16, 1409 + 16, 884 + 16, 1976 + 16], 6), t, 9.15, 10.15)
+    ring('bank', onEl($('phone'), [40 + 16, 635 + 16, 1035 + 16, 805 + 16], 6), t, 15.4, 17.8) }
+  else { ring('tick', null, t, 0, 0); ring('bank', null, t, 0, 0) }
+
+  // 4. graded in public (18 to 30): 78% of 3162 picks landed, then the receipts: a real code that won, tick by tick
+  shout($('big'), '78%', t, 18.0, 20.9, L.n78[0], L.n78[1], L.n78S, '#1F5FDB')
+  if (t >= 18 && t < 21) text($('wh'), 'of 3162 picks landed · last 8 days', t, 18.3, 20.9, L.wh[0], V ? 790 : 720, 'c', V ? 32 : 28)
+  { const e = card($('c78'), t, 18.4, 20.9, L.c78)
+    ring('pub', e ? onEl($('c78'), [190, 196, 800, 312], 4) : null, t, 19.4, 20.8) }
+  if (t >= 18 && t < 21) text($('src'), 'source · cmvngpicks.com · fri 4 dec 2026', t, 18.5, 20.9, L.src[0], L.src[1] - 26, V ? 'c' : 'l', 22)
+  { const e = card($('won'), t, 21.0, 29.7, L.won, .45, .3), wn = $('won')
+    // each tick lands on a beat: hidden under a white disc until its beat, then a pop and a green ring
+    const TK = [857, 992, 1127, 1284, 1442, 1577, 1712, 1847, 1982]
+    TK.forEach((y, k) => {
+      let cov = COV[k]; if (!cov) { cov = document.createElement('div'); cov.className = 'abs cov'; wn.appendChild(cov); const bu = document.createElement('div'); bu.className = 'abs burst'; wn.appendChild(bu); const hl = document.createElement('div'); hl.className = 'abs hl'; wn.insertBefore(hl, wn.firstChild.nextSibling); COV[k] = cov; BUR[k] = bu; HL[k] = hl }
+      const yy = y - 670, ta = 21.75 + k * BEAT, u = seg(t, ta, .3)
+      css(cov, 'transform', `translate(${79 - 28}px,${yy - 28}px) scale(${r5(t < ta ? 1 : 1 - E.standard(u))})`); css(cov, 'transformOrigin', '28px 28px')
+      css(BUR[k], 'transform', `translate(${79 - 28}px,${yy - 28}px) scale(${r5(1 + 1.6 * expoOut(u))})`); css(BUR[k], 'transformOrigin', '28px 28px'); show(BUR[k], t >= ta ? 1 - seg(t, ta + .1, .35) : 0)
+      css(HL[k], 'transform', `translate(18px,${yy - 62}px)`); css(HL[k], 'width', '979px'); css(HL[k], 'height', '124px'); show(HL[k], t >= ta ? (1 - seg(t, ta + .25, .5)) : 0)
+    })
+    ring('tot', e ? onEl(wn, [838, 1398, 958, 1450], 14) : null, t, 25.125, 29.5, true)
+    // the stamp
+    const st = $('stamp'); if (t >= 25.5 && t < 29.6) { const k = spring(seg(t, 25.5, .5)), o = seg(t, 29.4, .2); place(st, st.offsetWidth / 2, st.offsetHeight / 2, L.stamp.x, L.stamp.y, (V ? .9 : .62) * (1.6 - .6 * k), -12); show(st, cl(seg(t, 25.5, .06)) * (1 - o)) } else show(st, 0) }
+  if (t >= 21 && t < 30) { const el = $('lbl'), s = V ? 'EVERY PICK<br><b>GRADED IN PUBLIC</b>' : 'GRADED<br><b>IN PUBLIC</b>'; if (el._s !== s) { el.innerHTML = s; el._s = s }
+    css(el, 'fontSize', (V ? 96 : 170) + 'px'); const k = expoOut(seg(t, 21.0, .35)), o = seg(t, 29.5, .2)
+    place(el, V ? el.offsetWidth / 2 : 0, el.offsetHeight / 2, V ? 540 : 120, (V ? 190 : 420) + 50 * (1 - k), 1); show(el, k * (1 - o)) }
+  if (t >= 27 && t < 30) text($('say'), V ? 'Every code, won and lost, is on the Results page.' : 'Every code, won and lost, is on the Results page.', t, 27.0, 29.6, V ? 540 : 120, V ? 1760 : 760, V ? 'c' : 'l', V ? 34 : 36)
+
+  // 5. your turn (30 to 42): the free game, the whole app for ₦7,500 a month, the Telegram channel
+  shout($('big'), 'FREE GAME<br>OPEN TO ALL', t, 30.0, 32.9, L.freeT[0], L.freeT[1], V ? 190 : 160, '#0F1B2D')
+  card($('free'), t, 30.4, 32.9, L.free)
+  shout($('big'), 'THE WHOLE<br>APP', t, 33.0, 35.9, L.liteT[0], L.liteT[1], V ? 210 : 165, '#0F1B2D')
+  { const e = card($('lite'), t, 33.0, 35.9, L.lite)
+    ring('ngn', e ? onEl($('lite'), [45, 155, 500, 318], 4) : null, t, 33.6, 35.8)
+    const tp = t >= 35.0 && t < 35.5 && e ? onEl($('lite'), [507, 708, 507, 708]) : null
+    if (tp) { const u = seg(t, 35.0, .5); place(tapEl, 45, 45, tp[0], tp[1], (u < .35 ? lerp(1.3, .85, u / .35) : .85) * (V ? 1 : .8)); show(tapEl, 1 - seg(u, .8, .2)) } }
+  shout($('big'), 'DAILY FREE<br>SLIPS', t, 36.0, 38.9, L.tgT[0], L.tgT[1], V ? 205 : 165, '#0F1B2D')
+  { const e = card($('tg'), t, 36.0, 38.9, L.tg)
+    const tp = t >= 37.6 && t < 38.1 && e ? onEl($('tg'), [883, 132, 883, 132]) : null
+    if (tp) { const u = seg(t, 37.6, .5); place(tapEl, 45, 45, tp[0], tp[1], (u < .35 ? lerp(1.3, .85, u / .35) : .85) * (V ? 1 : .8)); show(tapEl, 1 - seg(u, .8, .2)) } }
+  if (t >= 39 && t < 42) {                                   // the bookend: the ticket again, the idea in two lines
+    const tk = $('tk'), k = spring(seg(t, 39.0, .55)), o = seg(t, 41.8, .2)
+    place(tk, 420, 283.5, V ? L.tk.x : 1450, L.tk.y + (V ? 120 : 40), (V ? L.tk.s : .82) * lerp(.3, 1, k) * (1 - .1 * o), -3); show(tk, cl(seg(t, 39, .08)) * (1 - o))
+    shout($('big'), '350 GAMES IN.', t, 39.0, 42.0, V ? 540 : 500, V ? 420 : 400, V ? 190 : 150, '#0F1B2D')
+    text($('say'), '<b style="color:#1F5FDB">ONE CODE OUT.</b>', t, 39.75, 42.0, V ? 540 : 500, V ? 560 : 540, 'c', V ? 120 : 96)
+  }
+
+  // 6. the end card on the last hit (42)
+  { const en = $('end'); if (t >= 42) { const k = spring(seg(t, 42.0, .6)); place(en, en.offsetWidth / 2, en.offsetHeight / 2, L.end[0], L.end[1], (V ? 1 : .9) * (.85 + .15 * k)); show(en, seg(t, 42.0, .12)) } else show(en, 0) }
+  return SIG.join('|')
+}
+const COV = [], BUR = [], HL = []
+let FIRST = 0
+const raf2 = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))
+window.render = async t => { const s = draw(t); if (!FIRST) { FIRST = 1; await raf2() } return s }
+window.READY = Promise.all([document.fonts.load('800 200px BC'), document.fonts.load('800 60px Sora'), document.fonts.load('800 40px Man'), document.fonts.load('600 40px Man'), document.fonts.load('700 30px Mono'),
+  ...[...document.images].map(i => i.decode().catch(() => {}))]).then(() => draw(0))
+</script></body></html>

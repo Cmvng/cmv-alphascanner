@@ -1,0 +1,7 @@
+# one sequential pass per shape (never chunked: the page draws in order, see determinism), upright first
+set -e
+cd /home/user/cmv-alphascanner
+VIEW_W=1080 VIEW_H=1920 HASH='#v' MBLUR=12 BLUR_STEP=6 node video/templates/art-series/unveil/render.mjs /tmp/claude-0/-home-user-cmv-alphascanner/9da965d5-a1fd-5015-a86d-55dc14de3b8c/scratchpad/cp/page/cp.html /tmp/claude-0/-home-user-cmv-alphascanner/9da965d5-a1fd-5015-a86d-55dc14de3b8c/scratchpad/cp/page/plan.json /home/user/cmv-alphascanner/video/out/cmvngpicks-promo-2026-12-04/cmvng_9x16.mp4 16 > /tmp/claude-0/-home-user-cmv-alphascanner/9da965d5-a1fd-5015-a86d-55dc14de3b8c/scratchpad/cp/render_v.log 2>&1
+echo "UPRIGHT DONE $(date +%T)" >> /tmp/claude-0/-home-user-cmv-alphascanner/9da965d5-a1fd-5015-a86d-55dc14de3b8c/scratchpad/cp/render_v.log
+VIEW_W=1920 VIEW_H=1080 MBLUR=12 BLUR_STEP=6 node video/templates/art-series/unveil/render.mjs /tmp/claude-0/-home-user-cmv-alphascanner/9da965d5-a1fd-5015-a86d-55dc14de3b8c/scratchpad/cp/page/cp.html /tmp/claude-0/-home-user-cmv-alphascanner/9da965d5-a1fd-5015-a86d-55dc14de3b8c/scratchpad/cp/page/plan.json /home/user/cmv-alphascanner/video/out/cmvngpicks-promo-2026-12-04/cmvng_16x9.mp4 16 > /tmp/claude-0/-home-user-cmv-alphascanner/9da965d5-a1fd-5015-a86d-55dc14de3b8c/scratchpad/cp/render_w.log 2>&1
+echo "WIDE DONE $(date +%T)" >> /tmp/claude-0/-home-user-cmv-alphascanner/9da965d5-a1fd-5015-a86d-55dc14de3b8c/scratchpad/cp/render_w.log

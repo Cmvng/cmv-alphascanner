@@ -11,8 +11,8 @@ going back and forth.
 
 **The follow line on X: "Follow @i_am_vickyd on X".** 12 Nov, while the meme coin video was being made: "And its
 follow @i_am_vickyd on X". That video carries @i_am_vickyd on the opening tag, the follow button, the end card and
-the cover. (My reading: their own crypto takes posted on X carry this handle. Whether the football videos change too
-has not been said: ask once when the next one comes up.)
+the cover. **4 Dec, asked once for football** (the cmvngpicks.com motion video): they chose **@i_am_vickyd** over
+@Cmv_ng. So football and app videos carry "Follow @i_am_vickyd on X" too.
 
 ## Before you start (settle these four, in this order)
 1. **What did they send, and what is it for?** Their words are the brief. If they sent reels, templates or pictures,
