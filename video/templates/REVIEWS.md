@@ -28,6 +28,31 @@ pronunciation list (`say-check.txt`, printed before the voice is recorded) is re
 
 ---
 
+## 4 Dec: "350 games in. One code out." (the cmvngpicks.com motion film, 0:46, upright and wide, music-led on "Royalty")
+Template: `video/templates/hype/cmvngpicks-promo-2026-12-04/` (README, sources, post kit, tools).
+- **What worked:**
+  - Asked the checkpoint's open question once, with the music in the same card: @i_am_vickyd on football too, and
+    "Royalty". Both written down the same session.
+  - The app's own brand from its live pages (favicon.svg, its fonts and colour tokens), so the film looks like the app.
+  - One idea carried through: dots for the 350 games funnel into one point, the real ticket bursts out on the drop,
+    then flies into the phone onto the same ticket (a match cut); the receipts are a real code that won, tick by tick.
+- **Mistakes, and how they got through:**
+  - Shared text layers were hidden by later scenes (each scene's "not yet" hid the element another scene had shown):
+    seen on the first stills. Now the page hides them at the start of each frame and each scene shows its own.
+  - The phone's scroll carried from the Best 10 page into the builder and the Bank (their field and card off screen):
+    seen on the first stills.
+  - "ONE CODE." ran off the upright frame; the wide layout's giant words ran into their cards in four scenes: stills.
+  - Frames depended on the order they were drawn in (Chromium keeps the raster of scaled text and images): found by
+    `determinism.mjs`. Removing `will-change` halved it; rendering each shape in one sequential pass ends it.
+  - The counter's digits doubled on the few frames the motion blur sampled (two counts inside one frame): seen on the
+    half-second sheet of the first render. The count is now taken at the frame's own time; both shapes re-rendered.
+  - Installing DeepFilterNet earlier in the session had downgraded numpy and broken cv2; repaired the same day.
+- **Change next time:**
+  - Draw shared text layers hidden at the start of every frame from the first draft.
+  - Run `determinism.mjs` on the first stills, not after the design is done; plan one pass per shape when it fails.
+  - Anything that counts gets its value from the frame time, never the sub-frame time.
+- **Checks:** (below)
+
 ## 28 Nov: "Gambit" (1:38, upright, the owner's own recording, untouched picture and voice, the app takes over when they look down)
 Template: `video/templates/talking-head/camera-gambit-2026-11-28/` (README, sources, post kit, tools).
 - **What worked:**

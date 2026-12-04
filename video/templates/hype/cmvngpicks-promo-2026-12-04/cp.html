@@ -216,8 +216,10 @@ function draw(t) {
   css($('pg'), 'transform', `translate(0px,${r1(Math.sin(t * .4) * 6)}px)`); css($('pg'), 'opacity', t < 42 ? '1' : r3(1 - seg(t, 42, .4)) + '')
 
   // 1. 350 games in (0 to 6): the count, then 305 ready, then the 10-step read; everything funnels into one point
-  const shown = dots(t)
-  const cnt = t < 3.0 ? shown : Math.round(lerp(350, 305, E.standard(seg(t, 3.0, .375))))
+  dots(t)
+  // the count is taken at the frame's own time, so every motion-blur sample inside one frame shows the same number
+  const tq = Math.round(t * FPS) / FPS, shown = DOT.filter(d => tq >= d.born).length
+  const cnt = tq < 3.0 ? shown : Math.round(lerp(350, 305, E.standard(seg(tq, 3.0, .375))))
   if (t < 4.5) shout($('big'), String(cnt || 0), t, -.12, 4.45, L.big[0], L.big[1], L.bigS, t >= 3 ? '#1F5FDB' : '#0F1B2D')
   else shout($('big'), 'ONE CODE.', t, DROP, 8.5, L.one[0], L.one[1], L.oneS)
   if (t < 4.5) text($('wh'), t < 3.0 ? 'upcoming games read · 77 countries' : 'ready to price', t, t < 3.0 ? -.4 : 3.0, t < 3.0 ? 3.0 : 4.45, L.wh[0], L.wh[1], V ? 'c' : 'c', 30)
